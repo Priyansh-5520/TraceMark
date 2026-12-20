@@ -1,0 +1,26 @@
+spring:
+  datasource:
+    url: ${DATABASE_URL:jdbc:postgresql://localhost:5432/tracemark}
+    username: ${DATABASE_USERNAME:tracemark}
+    password: ${DATABASE_PASSWORD:tracemark}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+  flyway:
+    enabled: true
+  servlet:
+    multipart:
+      max-file-size: ${MAX_FILE_SIZE:20MB}
+      max-request-size: ${MAX_FILE_SIZE:20MB}
+server:
+  error:
+    include-message: never
+tracemark:
+  storage-root: ${STORAGE_ROOT:./data/vault}
+  max-copies: ${MAX_COPIES:20}
+  google-client-id: ${GOOGLE_CLIENT_ID:}
+  jwt-secret: ${JWT_SECRET:}
+  jwt-ttl: ${JWT_TTL:PT1H}
+  admin-emails: ${ADMIN_EMAILS:}
+  cors-origin: ${CORS_ORIGIN:http://localhost:5173}
